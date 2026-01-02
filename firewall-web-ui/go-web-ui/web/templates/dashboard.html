@@ -1,0 +1,172 @@
+{{template "base" .}}
+
+{{define "content"}}
+<div class="row">
+    <div class="col-md-12">
+        <h2>Firewall Dashboard</h2>
+        <p class="text-muted">Overview of your network security status</p>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-body">
+                <h5 class="card-title"><i class="fas fa-network-wired me-2"></i>Interfaces</h5>
+                <h2>3</h2>
+                <p class="card-text">Network interfaces</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-body">
+                <h5 class="card-title"><i class="fas fa-shield-alt me-2"></i>Policies</h5>
+                <h2>2</h2>
+                <p class="card-text">Active firewall rules</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-info mb-3">
+            <div class="card-body">
+                <h5 class="card-title"><i class="fas fa-exchange-alt me-2"></i>Sessions</h5>
+                <h2>2</h2>
+                <p class="card-text">Active connections</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-warning mb-3">
+            <div class="card-body">
+                <h5 class="card-title"><i class="fas fa-ban me-2"></i>Blocked</h5>
+                <h2>0</h2>
+                <p class="card-text">Blocked connections</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0"><i class="fas fa-network-wired me-2"></i>Network Interfaces</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Status</th>
+                                <th>Name</th>
+                                <th>IP/Netmask</th>
+                                <th>Type</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="badge bg-success">UP</span></td>
+                                <td>eth0</td>
+                                <td>192.168.1.100/24</td>
+                                <td>Ethernet</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge bg-success">UP</span></td>
+                                <td>eth1</td>
+                                <td>10.0.0.1/24</td>
+                                <td>Ethernet</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge bg-danger">DOWN</span></td>
+                                <td>wlan0</td>
+                                <td>-</td>
+                                <td>Wireless</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0"><i class="fas fa-shield-alt me-2"></i>Active Policies</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Source</th>
+                                <th>Destination</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Allow HTTP</td>
+                                <td>192.168.1.0/24</td>
+                                <td>0.0.0.0/0</td>
+                                <td class="text-success">ACCEPT</td>
+                            </tr>
+                            <tr>
+                                <td>Block FTP</td>
+                                <td>0.0.0.0/0</td>
+                                <td>192.168.1.0/24</td>
+                                <td class="text-danger">DROP</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0"><i class="fas fa-exchange-alt me-2"></i>Recent Sessions</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Source</th>
+                                <th>Destination</th>
+                                <th>Protocol</th>
+                                <th>Port</th>
+                                <th>Application</th>
+                                <th>Policy</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>192.168.1.100</td>
+                                <td>8.8.8.8</td>
+                                <td>TCP</td>
+                                <td>80</td>
+                                <td>web-browser</td>
+                                <td class="text-success">Allow HTTP</td>
+                            </tr>
+                            <tr>
+                                <td>10.0.0.50</td>
+                                <td>172.16.0.10</td>
+                                <td>TCP</td>
+                                <td>22</td>
+                                <td>ssh-client</td>
+                                <td class="text-success">Allow SSH</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{{end}}

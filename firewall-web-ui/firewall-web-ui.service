@@ -1,0 +1,17 @@
+[Unit]
+Description=Linux Firewall with Web Interface
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/workspace/firewall-web-ui
+ExecStart=/bin/bash -c 'cd /workspace/firewall-web-ui/go-web-ui && go run cmd/server/main.go'
+Restart=always
+RestartSec=5
+
+# Environment variables if needed
+# Environment="RUST_LOG=info"
+
+[Install]
+WantedBy=multi-user.target

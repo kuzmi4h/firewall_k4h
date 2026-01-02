@@ -1,0 +1,179 @@
+{{template "base" .}}
+
+{{define "content"}}
+<div class="row">
+    <div class="col-md-12">
+        <h2>Add New Policy</h2>
+        <p class="text-muted">Create a new firewall rule to control network traffic</p>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body">
+                <form id="policyForm">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="policyName" class="form-label">Policy Name</label>
+                                <input type="text" class="form-control" id="policyName" placeholder="Enter policy name">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="service" class="form-label">Service</label>
+                                <select class="form-select" id="service">
+                                    <option value="">Select service...</option>
+                                    <option value="HTTP">HTTP (Port 80)</option>
+                                    <option value="HTTPS">HTTPS (Port 443)</option>
+                                    <option value="SSH">SSH (Port 22)</option>
+                                    <option value="FTP">FTP (Port 21)</option>
+                                    <option value="DNS">DNS (Port 53)</option>
+                                    <option value="custom">Custom Service</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="incomingInterface" class="form-label">Incoming Interface</label>
+                                <select class="form-select" id="incomingInterface">
+                                    <option value="">Select interface...</option>
+                                    <option value="eth0">eth0</option>
+                                    <option value="eth1">eth1</option>
+                                    <option value="wlan0">wlan0</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="outgoingInterface" class="form-label">Outgoing Interface</label>
+                                <select class="form-select" id="outgoingInterface">
+                                    <option value="">Select interface...</option>
+                                    <option value="eth0">eth0</option>
+                                    <option value="eth1">eth1</option>
+                                    <option value="wlan0">wlan0</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="source" class="form-label">Source</label>
+                                <input type="text" class="form-control" id="source" placeholder="e.g., 192.168.1.0/24 or any">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="destination" class="form-label">Destination</label>
+                                <input type="text" class="form-control" id="destination" placeholder="e.g., 0.0.0.0/0 or specific IP">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="schedule" class="form-label">Schedule (Optional)</label>
+                                <select class="form-select" id="schedule">
+                                    <option value="">Always active</option>
+                                    <option value="business-hours">Business Hours</option>
+                                    <option value="night">Night Hours</option>
+                                    <option value="custom">Custom Schedule</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="action" class="form-label">Action</label>
+                                <select class="form-select" id="action">
+                                    <option value="ACCEPT">Accept</option>
+                                    <option value="DROP">Drop</option>
+                                    <option value="REJECT">Reject</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description (Optional)</label>
+                        <textarea class="form-control" id="description" rows="3" placeholder="Enter policy description"></textarea>
+                    </div>
+
+                    <div class="d-flex justify-content-end">
+                        <button type="button" class="btn btn-secondary me-2">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Create Policy</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0"><i class="fas fa-info-circle me-2"></i>Policy Help</h5>
+            </div>
+            <div class="card-body">
+                <h6>Policy Components</h6>
+                <p class="text-muted small">
+                    <strong>Name:</strong> A descriptive name for your policy<br>
+                    <strong>Incoming Interface:</strong> Network interface where traffic originates<br>
+                    <strong>Outgoing Interface:</strong> Network interface where traffic is destined<br>
+                    <strong>Source:</strong> Source IP address or subnet (e.g., 192.168.1.0/24)<br>
+                    <strong>Destination:</strong> Destination IP address or subnet<br>
+                    <strong>Service:</strong> Specific service or port to apply the rule to<br>
+                    <strong>Action:</strong> What to do with matching traffic (Accept, Drop, Reject)
+                </p>
+                
+                <h6 class="mt-3">Common Examples</h6>
+                <ul class="small">
+                    <li><strong>Allow Internal HTTP:</strong> eth0 → eth1, 192.168.1.0/24 → any, HTTP, ACCEPT</li>
+                    <li><strong>Block External FTP:</strong> eth1 → eth0, any → 192.168.1.0/24, FTP, DROP</li>
+                    <li><strong>Allow SSH Access:</strong> eth0 → eth1, 192.168.1.100 → 10.0.0.100, SSH, ACCEPT</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('policyForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const policyData = {
+        name: document.getElementById('policyName').value,
+        incoming_interface: document.getElementById('incomingInterface').value,
+        outgoing_interface: document.getElementById('outgoingInterface').value,
+        source: document.getElementById('source').value || '0.0.0.0/0',
+        destination: document.getElementById('destination').value || '0.0.0.0/0',
+        schedule: document.getElementById('schedule').value,
+        service: document.getElementById('service').value,
+        action: document.getElementById('action').value
+    };
+    
+    fetch('/api/policies', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(policyData)
+    })
+    .then(response => response.json())
+    .then(data => {
+        alert('Policy created successfully!');
+        // Redirect to policies page
+        window.location.href = '/policies';
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('Error creating policy');
+    });
+});
+</script>
+{{end}}
